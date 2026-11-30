@@ -1238,6 +1238,7 @@ void Transmogrification::LoadConfig(bool reload)
     HiddenTransmogIsFree = sConfigMgr->GetOption<bool>("Transmogrification.HiddenTransmogIsFree", true);
     TrackUnusableItems = sConfigMgr->GetOption<bool>("Transmogrification.TrackUnusableItems", true);
     BotMinQuality = sConfigMgr->GetOption<uint32>("Transmogrification.BotMinQuality", 0);
+    CollectOnVendorSell = sConfigMgr->GetOption<bool>("Transmogrification.CollectOnVendorSell", true);
     RetroActiveAppearances = sConfigMgr->GetOption<bool>("Transmogrification.RetroActiveAppearances", true);
     ResetRetroActiveAppearances = sConfigMgr->GetOption<bool>("Transmogrification.ResetRetroActiveAppearancesFlag", false);
 
@@ -1440,6 +1441,11 @@ bool Transmogrification::GetTrackUnusableItems() const
 bool Transmogrification::AllowsForSession(WorldSession const* session, ItemTemplate const* itemTemplate) const
 {
     return TransmogBotPolicy::Allows(session && session->IsHeadless(), itemTemplate->Quality, BotMinQuality);
+}
+
+bool Transmogrification::GetCollectOnVendorSell() const
+{
+    return CollectOnVendorSell;
 }
 
 bool Transmogrification::EnableRetroActiveAppearances() const

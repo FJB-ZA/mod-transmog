@@ -279,6 +279,7 @@ public:
     
     bool TrackUnusableItems;
     uint32 BotMinQuality;
+    bool CollectOnVendorSell;
     bool RetroActiveAppearances;
     bool ResetRetroActiveAppearances;
     bool ShowSetDisclaimer;
@@ -351,6 +352,7 @@ public:
     bool GetTrackUnusableItems() const;
     // Bot (headless) sessions only collect and wear appearances of at least this quality.
     [[nodiscard]] bool AllowsForSession(WorldSession const* session, ItemTemplate const* itemTemplate) const;
+    bool GetCollectOnVendorSell() const;
     bool EnableRetroActiveAppearances() const;
     bool EnableResetRetroActiveAppearances() const;
     [[nodiscard]] bool IsEnabled() const;
